@@ -1,2 +1,2 @@
-# crudapi_w2a1
-FlyrankAI Internship Assignment, backend engineering ex1
+# CRUD API _w2a1
+Fly rankAI Internship Assignment, backend engineering ex1
