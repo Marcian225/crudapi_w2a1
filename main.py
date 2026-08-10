@@ -21,17 +21,16 @@ tasks = [
 async def root():
     return { "name": "Task API", "version": "1.0", "endpoints": ["/tasks"] }
 
-@app.get("/health")
-async def root():
+@app.get("/health",summary = "Health check endpoint")
+async def health_check():
     return { "status": "ok" }
 
-@app.get("/tasks")
-async def gettasks():
-    print("ee")
+@app.get("/tasks", summary="Retrieve all tasks")
+async def get_all_tasks():
     return tasks
 
-@app.get("/tasks/{item_id}")
-async def gettasks(item_id: int):
+@app.get("/tasks/{item_id}", summary="Retrieve a specific task by ID")
+async def get_task(item_id: int):
     for task in tasks:
         if task["id"] == item_id:
             return task
@@ -41,8 +40,8 @@ async def gettasks(item_id: int):
         content = {"error": f"Task {item_id} not found"}
     )
 
-@app.post("/tasks", status_code=201)
-async def addtask(item:TaskCreate):
+@app.post("/tasks", status_code=201, summary="Create a new task")
+async def add_task(item:TaskCreate):
     if item.title and item.title.strip():
         newid = max((task["id"] for task in tasks), default=0) +1
         newtask = {"id": newid, "title": item.title, "done": False}
@@ -54,8 +53,8 @@ async def addtask(item:TaskCreate):
             content = {"error": "Bad Request"}
         )
     
-@app.put("/tasks/{item_id}", status_code = 200)
-async def addtask(item_id: int, item:TaskUpdate):
+@app.put("/tasks/{item_id}", status_code = 200, summary="Update an existing task")
+async def update_task(item_id: int, item:TaskUpdate):
     if item == None or (item.title == None and item.done == None) or (item.title != None and item.title.strip() == ""):
         return JSONResponse(
                 status_code = 400,
@@ -77,8 +76,8 @@ async def addtask(item_id: int, item:TaskUpdate):
         content = {"error": "Unknown id"}
     )
 
-@app.delete("/tasks/{item_id}", status_code = 204)
-async def deleteTask(item_id: int):
+@app.delete("/tasks/{item_id}", status_code = 204, summary="Delete a task")
+async def delete_task(item_id: int):
     for task in tasks:
         if task["id"] == item_id:
             tasks.remove(task)
