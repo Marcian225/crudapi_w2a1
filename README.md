@@ -14,6 +14,10 @@ A simple, in-memory CRUD API for managing tasks, built with Python and FastAPI. 
 ```bash
 pip install fastapi uvicorn pydantic && uvicorn main:app --reload
 ```
+for uv
+```bash
+uv run --with fastapi --with uvicorn --with pydantic uvicorn main:app --reload
+```
 
 The API will be available at `http://localhost:8000`.
 
