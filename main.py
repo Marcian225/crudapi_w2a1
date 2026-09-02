@@ -55,10 +55,12 @@ def create_task(task_create: TaskCreate):
     "/tasks",
     response_model=list[Task],
     summary="List tasks",
-    description="Returns all tasks currently stored.",
+    description="Returns all tasks currently stored, optionally filtered by completion status.",
 )
-def get_tasks():
-    return list(tasks.values())
+def get_tasks(completed: bool | None = None):
+    if completed is None:
+        return list(tasks.values())
+    return [task for task in tasks.values() if task.completed == completed]
 
 
 @app.get(
