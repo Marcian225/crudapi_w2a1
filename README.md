@@ -3,7 +3,7 @@ Fly rankAI Internship Assignment, backend engineering ex1
 
 # Task Management API
 
-A simple, in-memory CRUD API for managing tasks, built with Python and FastAPI. This project demonstrates basic API routing, data validation with Pydantic, HTTP status code handling, and auto-generated Swagger UI documentation.
+A simple CRUD API for managing tasks, built with Python, FastAPI, and SQLModel. This project demonstrates basic API routing, data validation with Pydantic/SQLModel, SQLite persistence, HTTP status code handling, and auto-generated Swagger UI documentation.
 
 ## How to Install & Run
 
@@ -12,14 +12,18 @@ A simple, in-memory CRUD API for managing tasks, built with Python and FastAPI. 
 3. Run the following command in your terminal to install the requirements and start the development server:
 
 ```bash
-pip install fastapi uvicorn pydantic && uvicorn main:app --reload
+pip install fastapi uvicorn sqlmodel && uvicorn main:app --reload
 ```
 for uv
 ```bash
-uv run --with fastapi --with uvicorn --with pydantic uvicorn main:app --reload
+uv run --with fastapi --with uvicorn --with sqlmodel uvicorn main:app --reload
 ```
 
 The API will be available at `http://localhost:8000`.
+
+## Data Persistence
+
+Tasks are stored in a local SQLite database file, `tasks.db`, using [SQLModel](https://sqlmodel.tiangolo.com/). The file is created automatically on first run (it's gitignored, so it never gets committed) and seeded with 3 example tasks if empty — restarting the server won't duplicate the seed data or lose your changes.
 
 ## API Endpoints
 
